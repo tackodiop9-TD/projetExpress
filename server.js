@@ -1,6 +1,9 @@
+
+
 const express = require("express");
 const app = express();
 const PORT = 5000;
+const Path = require("path");
 
 const checkWorkingTime = (req, res, next) => {
   const now = new Date();
@@ -18,15 +21,15 @@ app.use(checkWorkingTime);
 app.use(express.static("public"));
 
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/views/accueil.html");
+  res.sendFile(Path.join(__dirname, "views/acceuil.html"));
 });
 
 app.get("/services", (req, res) => {
-  res.sendFile(__dirname + "/views/services.html");
+   res.sendFile(Path.join(__dirname, "views/services.html"));
 });
 
 app.get("/contact", (req, res) => {
-  res.sendFile(__dirname + "/views/contact.html");
+   res.sendFile(Path.join(__dirname, "views/contact.html"));
 });
 
 app.listen(PORT, () => {
